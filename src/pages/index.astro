@@ -1,0 +1,236 @@
+---
+import '@fontsource-variable/gabarito';
+import '@fontsource-variable/atkinson-hyperlegible-next';
+import '../styles/site.css';
+import { site, isDraft, jobs, services, cloths, steps, priceFactors, questions } from '../site';
+import Fill from '../components/Fill.astro';
+import Logo from '../components/Logo.astro';
+import Phone from '../components/Phone.astro';
+import room from '../scenes/room.svg?raw';
+import homeScene from '../scenes/home.svg?raw';
+import workplaceScene from '../scenes/workplace.svg?raw';
+import specialScene from '../scenes/special.svg?raw';
+
+const scenes = { home: homeScene, workplace: workplaceScene, special: specialScene };
+const place = site.city ? ` in ${site.city}` : '';
+const title = `${site.fullName}: deep, move-out and office cleaning${place}`;
+const description = `Deep cleans, move-out cleans, offices, shops, windows, carpets and construction dust${place}. Tell us about the place and get a quote.`;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta name="theme-color" content="#ffffff" />
+    {isDraft && <meta name="robots" content="noindex" />}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header class="top">
+      <a class="home-link" href="#main" aria-label={`${site.fullName}, top of page`}><Logo /></a>
+      <nav aria-label="Main">
+        <a href="#services">Services</a>
+        <a href="#rooms">What we clean</a>
+        <a href="#how">How it works</a>
+        <a href="#questions">Questions</a>
+      </nav>
+      <div class="top-actions">
+        <Phone class="top-phone" />
+        <a class="btn" href="#quote">Get a quote</a>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero" data-hero data-state="clean">
+        <div class="glass" data-glass>
+          <Fragment set:html={room} />
+          <canvas data-grime aria-hidden="true"></canvas>
+          <div class="wiper" data-cloth aria-hidden="true">
+            <svg viewBox="0 0 120 120"><path d="M14 20c14-9 28 2 46-3 18-4 32-7 46 5 8 14-2 28 1 44 2 15 4 28-9 38-16 7-29-3-45 0-16 2-31 6-42-7-7-15 2-27 0-41-1-13-6-25 3-36z" fill="#FFD336"/><path d="M25 30c12-6 24 2 37-2 13-3 25-5 34 3 5 11-2 23 0 35 2 12 3 21-6 28-12 5-24-2-36 0s-22 4-29-4c-5-11 2-21 0-32-1-10-5-20 0-28z" fill="none" stroke="#C99700" stroke-width="2.5" stroke-dasharray="6 6"/><path d="M42 44c10 8 12 22 8 34M70 40c-6 12-2 26 8 36" stroke="#E3AE0A" stroke-width="4" stroke-linecap="round" fill="none"/></svg>
+          </div>
+        </div>
+        <div class="sill">
+          <p data-wipe-status role="status"></p>
+          <button type="button" class="quiet" data-wipe></button>
+        </div>
+        <div class="hero-text wrap">
+          <h1>Leave the dirty part to us.</h1>
+          <div>
+            <p>Deep cleans, move-out cleans, offices, shops, windows and carpets in {site.city ?? <Fill what="your city" />}.</p>
+            <a class="btn btn-big" href="#quote" data-hero-cta>Get a quote</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="facade" id="services" aria-labelledby="services-title">
+        <div class="wrap">
+          <h2 id="services-title">Homes, workplaces and the awkward jobs.</h2>
+          <div class="windows">
+            {services.map((s) => (
+              <article class={`service service-${s.id}`}>
+                <div class="pane"><Fragment set:html={scenes[s.id]} /></div>
+                <div class="service-text">
+                  <h3>{s.title.split(' ').map((word) => <><span class="nowrap">{word}</span>{' '}</>)}</h3>
+                  <p>{s.text}</p>
+                  <ul>{s.includes.map((i) => <li>{i}</li>)}</ul>
+                  {s.priceFrom && <p class="from">From {s.priceFrom}</p>}
+                  <a class="link" href="#quote" data-job={s.job}>{s.cta}</a>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section class="rooms" id="rooms" aria-labelledby="rooms-title">
+        <div class="wrap">
+          <div class="intro">
+            <h2 id="rooms-title">Every area gets its own cloth.</h2>
+            <p>The pink cloth that wipes the toilet never touches the kitchen counter. Four colors keep germs where they belong.</p>
+          </div>
+          <ul class="rail">
+            {cloths.map((c) => (
+              <li class={`towel towel-${c.color}`}>
+                <h3>{c.area}</h3>
+                <ul>{c.items.map((i) => <li>{i}</li>)}</ul>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section class="how" id="how" aria-labelledby="how-title">
+        <div class="wrap how-grid">
+          <div>
+            <h2 id="how-title">From first message to clean rooms.</h2>
+            <ol class="steps">
+              {steps.map((s) => <li><div><h3>{s.title}</h3><p>{s.text}</p></div></li>)}
+            </ol>
+          </div>
+          <aside class="price" aria-labelledby="price-title">
+            <h3 id="price-title">What changes the price</h3>
+            <dl>{priceFactors.map((f) => <div><dt>{f.name}</dt><dd>{f.text}</dd></div>)}</dl>
+            <a class="link" href="#quote">Get a quote for your place</a>
+          </aside>
+        </div>
+      </section>
+
+      <section class="questions" id="questions" aria-labelledby="questions-title">
+        <div class="wrap questions-grid">
+          <div>
+            <h2 id="questions-title">Good to know before you book.</h2>
+            <div class="area">
+              <h3>Where we work</h3>
+              {site.areas.length > 0
+                ? <ul>{site.areas.map((a) => <li>{a}</li>)}</ul>
+                : <p>{site.city ?? <Fill what="your city" />} and <Fill what="nearby areas you cover" /></p>}
+              <p>Not sure if you are in range? Ask when you request a quote.</p>
+            </div>
+          </div>
+          <div class="faq">
+            {questions.map((item) => <details><summary>{item.q}</summary><p>{item.a}</p></details>)}
+          </div>
+        </div>
+      </section>
+
+      <section class="quote" id="quote" aria-labelledby="quote-title">
+        <div class="wrap quote-grid">
+          <div class="quote-intro">
+            <h2 id="quote-title">Tell us about the mess.</h2>
+            <p>We will call you back with a price. If you would rather talk now, call <Phone />.</p>
+          </div>
+          <div>
+            <form method="post" action={site.formEndpoint ?? undefined} novalidate data-quote data-jobs={JSON.stringify(jobs)} data-endpoint={site.formEndpoint ?? ''}>
+              <fieldset aria-describedby="job-error">
+                <legend>What needs cleaning?</legend>
+                <div class="chips">
+                  {jobs.map((j) => <label><input type="radio" name="job" value={j.id} /><span>{j.label}</span></label>)}
+                </div>
+                <p class="error" id="job-error"></p>
+              </fieldset>
+              <div class="pair">
+                <div class="field">
+                  <label for="size">How big is the place?</label>
+                  <select id="size" name="size" aria-describedby="size-error"><option value="">Choose the job first</option></select>
+                  <p class="error" id="size-error"></p>
+                </div>
+                <div class="field">
+                  <label for="when">When do you need it?</label>
+                  <select id="when" name="when">
+                    <option>As soon as possible</option>
+                    <option>In the next two weeks</option>
+                    <option>Later than that</option>
+                    <option>I am only checking the price</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="name">Your name</label>
+                  <input id="name" name="name" type="text" autocomplete="name" aria-describedby="name-error" />
+                  <p class="error" id="name-error"></p>
+                </div>
+                <div class="field">
+                  <label for="phone">Phone number</label>
+                  <input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" aria-describedby="phone-error" />
+                  <p class="error" id="phone-error"></p>
+                </div>
+              </div>
+              <div class="field">
+                <label for="notes">Anything we should know? <span>Optional</span></label>
+                <textarea id="notes" name="notes" rows="3"></textarea>
+              </div>
+              <div class="trap" aria-hidden="true"><label>Leave this empty <input name="website" tabindex="-1" autocomplete="off" /></label></div>
+              <button type="submit" class="btn btn-big btn-ink">Get a quote</button>
+              <p class="result" data-result role="alert"></p>
+            </form>
+            <div class="done" data-quote-done tabindex="-1" hidden>
+              <h3>Your request is in.</h3>
+              <p>We will call the number you gave us with a price. Keep an eye out for a number you do not know.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <div class="wrap">
+        <Logo />
+        <nav aria-label="Footer">
+          <a href="#services">Services</a>
+          <a href="#rooms">What we clean</a>
+          <a href="#how">How it works</a>
+          <a href="#questions">Questions</a>
+        </nav>
+        <p><Phone /></p>
+        <p>{site.email ? <a href={`mailto:${site.email}`}>{site.email}</a> : <Fill what="your email" />}</p>
+        <p class="legal">© {new Date().getFullYear()} {site.fullName}</p>
+      </div>
+    </footer>
+
+    <div class="dock" data-dock>
+      <a class="btn" href="#quote">Get a quote</a>
+    </div>
+
+    <script>
+      import { setupGlass } from '../scripts/glass';
+      import { setupQuote } from '../scripts/quote';
+
+      setupGlass(document.querySelector<HTMLElement>('[data-hero]')!);
+      setupQuote(document.querySelector<HTMLFormElement>('[data-quote]')!);
+
+      // Quote bar on phones: only while no other quote button or the form is on screen.
+      const dock = document.querySelector<HTMLElement>('[data-dock]')!;
+      const visible = new Set<Element>();
+      const watch = new IntersectionObserver((entries) => {
+        for (const e of entries) e.isIntersecting ? visible.add(e.target) : visible.delete(e.target);
+        dock.toggleAttribute('data-show', visible.size === 0);
+      });
+      for (const el of document.querySelectorAll('[data-hero-cta], #quote, .foot')) watch.observe(el);
+    </script>
+  </body>
+</html>

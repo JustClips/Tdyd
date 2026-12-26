@@ -1,0 +1,6 @@
+---
+// A visible gap for something only the owner knows. Set the value in src/site.ts.
+interface Props { what: string }
+const { what } = Astro.props;
+---
+<span class="fill">{what}</span>

@@ -1,0 +1,6 @@
+---
+import { site, telHref } from '../site';
+import Fill from './Fill.astro';
+interface Props { class?: string }
+---
+{telHref ? <a class:list={['phone', Astro.props.class]} href={telHref}>{site.phone}</a> : <Fill what="your phone number" />}
